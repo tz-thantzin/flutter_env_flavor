@@ -17,9 +17,9 @@ class PostViewModel extends Notifier<State<List<Post>>> {
 
   @override
   State<List<Post>> build() {
-    _postUseCase = ref.read(postUseCaseImpl);
-    getPosts();
-    return const State.initial();
+    _postUseCase = ref.watch(postsUseCaseProvider);
+    Future.microtask(getPosts);
+    return const State.loading();
   }
 
   Future<void> getPosts() async {

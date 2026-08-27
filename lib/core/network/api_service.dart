@@ -2,18 +2,28 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../utils/flavor_manager.dart';
 import 'base_api.dart';
 
-final apiService = Provider.autoDispose<ApiService>((ref) => ApiService());
+final apiServiceProvider = Provider.autoDispose<ApiService>((ref) {
+  final service = ApiService(baseUrl: FlavorManager.environment.baseUrl);
+  ref.onDispose(service.dispose);
+  return service;
+});
 
-class ApiService extends BaseAPI {
-  final String baseUrl = "https://jsonplaceholder.typicode.com";
+class ApiService extends BaseApi {
+  ApiService({required String baseUrl, super.client, super.networkAvailable})
+    : _baseUri = Uri.parse(baseUrl);
+
+  final Uri _baseUri;
+
+  Uri _uri(String path) => _baseUri.resolve(path);
 
   Future<List<dynamic>> getPosts() {
     return request(
       call: () => client.get(
-        Uri.parse("$baseUrl/posts"),
-        headers: {"Accept": "application/json"},
+        _uri('/posts'),
+        headers: const {'Accept': 'application/json'},
       ),
       parser: (json) => json as List<dynamic>,
     );
@@ -21,7 +31,7 @@ class ApiService extends BaseAPI {
 
   Future<Map<String, dynamic>> getPostById(int id) {
     return request(
-      call: () => client.get(Uri.parse("$baseUrl/posts/$id")),
+      call: () => client.get(_uri('/posts/$id')),
       parser: (json) => json as Map<String, dynamic>,
     );
   }
@@ -29,8 +39,8 @@ class ApiService extends BaseAPI {
   Future<Map<String, dynamic>> createPost(Map<String, dynamic> body) {
     return request(
       call: () => client.post(
-        Uri.parse("$baseUrl/posts"),
-        headers: {"Content-Type": "application/json"},
+        _uri('/posts'),
+        headers: const {'Content-Type': 'application/json'},
         body: jsonEncode(body),
       ),
       parser: (json) => json as Map<String, dynamic>,

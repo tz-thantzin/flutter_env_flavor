@@ -12,7 +12,7 @@ class App extends StatelessWidget {
     return MaterialApp(
       title: F.title,
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: _flavorBanner(child: PostPage(), show: kDebugMode),
+      home: _flavorBanner(child: const PostPage(), show: kDebugMode),
     );
   }
 
@@ -29,5 +29,5 @@ class App extends StatelessWidget {
           textDirection: TextDirection.ltr,
           child: child,
         )
-      : Container(child: child);
+      : child;
 }

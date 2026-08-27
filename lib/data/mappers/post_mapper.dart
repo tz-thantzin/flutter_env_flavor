@@ -4,7 +4,9 @@ import '../../domain/entities/post.dart';
 import '../response/post_response.dart';
 import 'base_response_mapper.dart';
 
-final postMapper = Provider.autoDispose<PostMapper>((ref) => PostMapper());
+final postMapperProvider = Provider.autoDispose<PostMapper>(
+  (ref) => PostMapper(),
+);
 
 class PostMapper implements BaseResponseMapper<List<PostResponse>, List<Post>> {
   @override
@@ -18,6 +20,6 @@ class PostMapper implements BaseResponseMapper<List<PostResponse>, List<Post>> {
             body: response.body,
           ),
         )
-        .toList();
+        .toList(growable: false);
   }
 }

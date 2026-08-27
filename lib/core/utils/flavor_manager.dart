@@ -6,11 +6,12 @@ import '../../flavors.dart';
 import '../config/environment.dart';
 
 class FlavorManager {
-  static Environment? env;
+  static late Environment environment;
 
-  Future<FlavorManager> init(Flavor flavor) async {
-    final configFile = await rootBundle.loadString(F.envFileName);
-    env = Environment.fromJson(json.decode(configFile));
-    return this;
+  static Future<void> initialize(Flavor flavor) async {
+    final configFile = await rootBundle.loadString(flavor.configAsset);
+    environment = Environment.fromJson(
+      json.decode(configFile) as Map<String, dynamic>,
+    );
   }
 }

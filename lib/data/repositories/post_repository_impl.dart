@@ -6,10 +6,10 @@ import '../../domain/repositories/post_repository.dart';
 import '../datasources/post_remote_data_source.dart';
 import '../mappers/post_mapper.dart';
 
-final postRepositoryImpl = Provider.autoDispose<PostRepositoryImpl>(
+final postRepositoryProvider = Provider.autoDispose<PostRepository>(
   (ref) => PostRepositoryImpl(
-    remoteDataSource: ref.watch(postRemoteDataSourceImpl),
-    postMapper: ref.watch(postMapper),
+    remoteDataSource: ref.watch(postRemoteDataSourceProvider),
+    postMapper: ref.watch(postMapperProvider),
   ),
 );
 

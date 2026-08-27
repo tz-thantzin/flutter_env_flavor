@@ -5,8 +5,8 @@ import 'package:flutter_env_flavor/domain/usecases/post_use_case.dart';
 import '../entities/post.dart';
 import '../repositories/post_repository.dart';
 
-final postUseCaseImpl = Provider.autoDispose<PostsUseCaseImpl>(
-  (ref) => PostsUseCaseImpl(ref.watch(postRepositoryImpl)),
+final postsUseCaseProvider = Provider.autoDispose<PostsUseCase>(
+  (ref) => PostsUseCaseImpl(ref.watch(postRepositoryProvider)),
 );
 
 class PostsUseCaseImpl extends PostsUseCase {
@@ -15,7 +15,5 @@ class PostsUseCaseImpl extends PostsUseCase {
   PostsUseCaseImpl(this.repository);
 
   @override
-  Future<List<Post>> fetchPosts() async {
-    return await repository.fetchPosts();
-  }
+  Future<List<Post>> fetchPosts() => repository.fetchPosts();
 }

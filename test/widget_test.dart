@@ -1,29 +1,42 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
-import 'package:flutter_env_flavor/app.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:flutter_env_flavor/app.dart';
+import 'package:flutter_env_flavor/domain/entities/post.dart';
+import 'package:flutter_env_flavor/domain/usecases/post_use_case.dart';
+import 'package:flutter_env_flavor/domain/usecases/post_use_case_impl.dart';
+import 'package:flutter_env_flavor/flavors.dart';
+
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const App());
+  testWidgets('displays posts returned by the use case', (tester) async {
+    F.appFlavor = Flavor.development;
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          postsUseCaseProvider.overrideWithValue(_FakePostsUseCase()),
+        ],
+        child: const App(),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Posts'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.text('Refactored post'), findsOneWidget);
+    expect(find.text('Loaded without a network request.'), findsOneWidget);
   });
+}
+
+class _FakePostsUseCase implements PostsUseCase {
+  @override
+  Future<List<Post>> fetchPosts() async => const [
+    Post(
+      userId: 1,
+      id: 1,
+      title: 'Refactored post',
+      body: 'Loaded without a network request.',
+    ),
+  ];
 }

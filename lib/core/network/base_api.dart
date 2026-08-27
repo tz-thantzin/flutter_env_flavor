@@ -11,8 +11,13 @@ import '../exceptions/network_exception.dart';
 import '../utils/network_util.dart';
 
 /// Base class for all API calls using [http].
-abstract class BaseAPI {
-  final http.Client client = http.Client();
+abstract class BaseApi {
+  BaseApi({http.Client? client, Future<bool> Function()? networkAvailable})
+    : client = client ?? http.Client(),
+      _networkAvailable = networkAvailable ?? NetworkUtil.isNetworkAvailable;
+
+  final http.Client client;
+  final Future<bool> Function() _networkAvailable;
 
   /// Safely executes an API call with network check, error handling and JSON parsing.
   Future<T> request<T>({
@@ -20,8 +25,8 @@ abstract class BaseAPI {
     required T Function(dynamic json) parser,
   }) async {
     // 1. Check connectivity
-    if (!await NetworkUtil.isNetworkAvailable()) {
-      throw NetworkException("No Internet Connection");
+    if (!await _networkAvailable()) {
+      throw NetworkException('No internet connection');
     }
 
     try {
@@ -29,7 +34,8 @@ abstract class BaseAPI {
       final response = await call();
 
       // 3. Handle success
-      if (response.statusCode == HttpStatus.ok) {
+      if (response.statusCode >= HttpStatus.ok &&
+          response.statusCode < HttpStatus.multipleChoices) {
         final dynamic decoded = response.body.isNotEmpty
             ? jsonDecode(response.body)
             : null;
@@ -38,13 +44,13 @@ abstract class BaseAPI {
 
       // 4. Handle server errors
       throw AppException(
-        message: "Request failed [${response.statusCode}]",
+        message: 'Request failed [${response.statusCode}]',
         code: response.statusCode,
         details: response.body,
       );
     } catch (error, stack) {
       if (kDebugMode) {
-        log("API Request Error", error: error, stackTrace: stack);
+        log('API request error', error: error, stackTrace: stack);
       }
 
       if (error is BaseException) rethrow;

@@ -20,7 +20,7 @@ Future<void> main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
 
-  await FlavorManager().init(F.appFlavor);
+  await FlavorManager.initialize(F.appFlavor);
 
   runApp(const ProviderScope(child: App()));
 }
