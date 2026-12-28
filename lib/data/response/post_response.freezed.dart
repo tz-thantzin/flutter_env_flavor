@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'post_response.dart';
@@ -9,6 +9,7 @@ part of 'post_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $PostResponseCopyWith<PostResponse> get copyWith => _$PostResponseCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostResponse&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body));
+  final _this = this as PostResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostResponse&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.body, _this.body) || other.body == _this.body));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,userId,id,title,body);
+int get hashCode {
+  final _this = this as PostResponse;
+  return Object.hash(runtimeType,_this.userId,_this.id,_this.title,_this.body);
+}
 
 @override
 String toString() {
-  return 'PostResponse(userId: $userId, id: $id, title: $title, body: $body)';
+  final _this = this as PostResponse;
+  return 'PostResponse(userId: ${_this.userId}, id: ${_this.id}, title: ${_this.title}, body: ${_this.body})';
 }
 
 
@@ -66,7 +72,7 @@ class _$PostResponseCopyWithImpl<$Res>
 /// Create a copy of PostResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? id = null,Object? title = null,Object? body = null,}) {
-  return _then(_self.copyWith(
+  return _then(PostResponse(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -211,8 +217,8 @@ return $default(_that.userId,_that.id,_that.title,_that.body);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _PostResponse implements PostResponse {
-  const _PostResponse({required this.userId, required this.id, required this.title, required this.body});
+class _PostResponse extends PostResponse {
+  const _PostResponse({required this.userId, required this.id, required this.title, required this.body}): super._();
   factory _PostResponse.fromJson(Map<String, dynamic> json) => _$PostResponseFromJson(json);
 
 @override final  int userId;
@@ -233,16 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostResponse&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostResponse&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,userId,id,title,body);
+int get hashCode {
+    return Object.hash(runtimeType,userId,id,title,body);
+}
 
 @override
 String toString() {
-  return 'PostResponse(userId: $userId, id: $id, title: $title, body: $body)';
+    return 'PostResponse(userId: $userId, id: $id, title: $title, body: $body)';
 }
 
 

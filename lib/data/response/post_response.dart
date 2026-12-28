@@ -1,3 +1,4 @@
+import 'package:flutter_env_flavor/domain/entities/post.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'post_response.freezed.dart';
@@ -12,6 +13,10 @@ abstract class PostResponse with _$PostResponse {
     required String body,
   }) = _PostResponse;
 
+  const PostResponse._();
+
   factory PostResponse.fromJson(Map<String, dynamic> json) =>
       _$PostResponseFromJson(json);
+
+  Post toEntity() => Post(userId: userId, id: id, title: title, body: body);
 }

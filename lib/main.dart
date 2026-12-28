@@ -1,26 +1,23 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show appFlavor;
+import 'package:flutter/widgets.dart';
+import 'package:flutter_env_flavor/app.dart';
+import 'package:flutter_env_flavor/core/config/app_config.dart';
+import 'package:flutter_env_flavor/core/config/flavor.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'app.dart';
-import 'core/utils/flavor_manager.dart';
-import 'flavors.dart';
-
 Future<void> main() async {
-  /// RUN with $ flutter run --flavor production -t lib/main_prod.dart
-  /// <OR>
-  /// Open Run Configurations
-  /// Go to the top toolbar in Android Studio.
-  /// Click the dropdown next to the Run ▶️ button.
-  /// Click “Edit Configurations…”
-  /// Dart entrypoint  => lib/main_prod.dart
-  /// The --flavor production goes into Additional run args.
-  /// Click Apply, then OK.
-
   WidgetsFlutterBinding.ensureInitialized();
 
-  await FlavorManager.initialize(F.appFlavor);
+  final flavor = Flavor.fromName(appFlavor);
+  final environment = await loadEnvironment(flavor);
 
-  runApp(const ProviderScope(child: App()));
+  runApp(
+    ProviderScope(
+      overrides: [
+        flavorProvider.overrideWithValue(flavor),
+        environmentProvider.overrideWithValue(environment),
+      ],
+      child: const App(),
+    ),
+  );
 }
