@@ -150,6 +150,7 @@ The tests cover the API client, the posts page and the configuration. They also 
 
 ## Related
 
+- [Flutter Environment Flavors](https://medium.com/@devthantzin/flutter-environment-flavors-multi-environment-apps-bffa5ac63447): step-by-step Medium post about this setup
 - [flutter_fastlane_ci_cd](https://github.com/tz-thantzin/flutter_fastlane_ci_cd): send each flavor to testers with Fastlane and Firebase App Distribution
 
 ## Support
