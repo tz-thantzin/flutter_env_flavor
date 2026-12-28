@@ -14,33 +14,33 @@ IDs, app names, Firebase setups) for each environment.
 ### Android
 
 ``` bash
-flutter run --flavor development -t lib/main_development.dart
+flutter run --flavor development -t lib/main_dev.dart
 flutter run --flavor staging -t lib/main_staging.dart
-flutter run --flavor production -t lib/main_production.dart
+flutter run --flavor production -t lib/main_prod.dart
 ```
 
 ### iOS
 
 ``` bash
-flutter run --flavor development -t lib/main_development.dart
+flutter run --flavor development -t lib/main_dev.dart
 flutter run --flavor staging -t lib/main_staging.dart
-flutter run --flavor production -t lib/main_production.dart
+flutter run --flavor production -t lib/main_prod.dart
 ```
 
 ### Build Release APKs
 
 ``` bash
-flutter build apk --flavor development -t lib/main_development.dart
+flutter build apk --flavor development -t lib/main_dev.dart
 flutter build apk --flavor staging -t lib/main_staging.dart
-flutter build apk --flavor production -t lib/main_production.dart
+flutter build apk --flavor production -t lib/main_prod.dart
 ```
 
 ### Build iOS IPA
 
 ``` bash
-flutter build ipa --flavor development -t lib/main_development.dart
+flutter build ipa --flavor development -t lib/main_dev.dart
 flutter build ipa --flavor staging -t lib/main_staging.dart
-flutter build ipa --flavor production -t lib/main_production.dart
+flutter build ipa --flavor production -t lib/main_prod.dart
 ```
 
 ------------------------------------------------------------------------
